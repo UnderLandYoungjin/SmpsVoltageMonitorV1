@@ -1,5 +1,9 @@
 # SMPS 전압 표시기 — SmpsVoltageMonitorV1
 
+<img width="1904" height="1024" alt="asvssa11" src="https://github.com/user-attachments/assets/50b62cdb-b4e7-488a-aea3-fb26efa910fd" />
+
+
+
 실물 "SMPS 전압표시기" 패널(16채널 + 채널별 부저 + 메인 POWER)을 그대로 화면으로 옮긴
 C# WPF 감시 프로그램입니다. 외부 NuGet 패키지 없이 .NET 8 WPF만으로 동작합니다.
 
