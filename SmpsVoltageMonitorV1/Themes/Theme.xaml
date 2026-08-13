@@ -1,0 +1,312 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================================
+         팔레트 : 산업용 계측 패널 (흑연 + 스틸 + 적색 LED)
+         ============================================================ -->
+    <Color x:Key="GroundColor">#FF090D12</Color>
+    <Color x:Key="SurfaceColor">#FF121A23</Color>
+    <Color x:Key="SurfaceRaisedColor">#FF18222E</Color>
+    <Color x:Key="BezelColor">#FF243141</Color>
+    <Color x:Key="LedOnColor">#FFFF2E1F</Color>
+    <Color x:Key="LedOffColor">#FF2A110E</Color>
+    <Color x:Key="SteelColor">#FF4FD1E0</Color>
+
+    <SolidColorBrush x:Key="GroundBrush" Color="{StaticResource GroundColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="SurfaceRaisedBrush" Color="{StaticResource SurfaceRaisedColor}"/>
+    <SolidColorBrush x:Key="BezelBrush" Color="{StaticResource BezelColor}"/>
+    <SolidColorBrush x:Key="SteelBrush" Color="{StaticResource SteelColor}"/>
+    <SolidColorBrush x:Key="LedOnBrush" Color="{StaticResource LedOnColor}"/>
+    <SolidColorBrush x:Key="LedOffBrush" Color="{StaticResource LedOffColor}"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFE9F1F8"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#FF8DA1B4"/>
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#FF5C6E80"/>
+
+    <SolidColorBrush x:Key="OkBrush" Color="#FF35D07F"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#FFFFB02E"/>
+    <SolidColorBrush x:Key="FaultBrush" Color="#FFFF4552"/>
+
+    <!-- LED 표시창 유리면 -->
+    <LinearGradientBrush x:Key="LedWindowBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF14090A" Offset="0"/>
+        <GradientStop Color="#FF0B0506" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="GlassSheenBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#14FFFFFF" Offset="0"/>
+        <GradientStop Color="#00FFFFFF" Offset="0.45"/>
+        <GradientStop Color="#00FFFFFF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- 카드 배경 : 위에서 아래로 미세하게 밝아지는 금속판 -->
+    <LinearGradientBrush x:Key="CardBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF1A2431" Offset="0"/>
+        <GradientStop Color="#FF131C26" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="HeaderBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#FF16202B" Offset="0"/>
+        <GradientStop Color="#FF0E151D" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- ============================================================
+         타이포그래피
+         ============================================================ -->
+    <FontFamily x:Key="UiFont">Segoe UI</FontFamily>
+    <FontFamily x:Key="DataFont">Consolas</FontFamily>
+
+    <Style x:Key="PanelLabelStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+    </Style>
+
+    <Style x:Key="ChannelNameStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    </Style>
+
+    <Style x:Key="DataTextStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource DataFont}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    </Style>
+
+    <!-- ============================================================
+         버튼
+         ============================================================ -->
+    <Style x:Key="FlatButtonStyle" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="Background" Value="{StaticResource SurfaceRaisedBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BezelBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Padding" Value="14,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#FF223041"/>
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource SteelBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="#FF0E1620"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.4"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="TitleBarButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+        <Setter Property="Width" Value="42"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+    </Style>
+
+    <!-- ============================================================
+         부저 ON/OFF 토글 스위치
+         ============================================================ -->
+    <Style x:Key="SwitchToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Width" Value="42"/>
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Track" CornerRadius="10"
+                                Background="#FF141C25"
+                                BorderBrush="#FF2A3849" BorderThickness="1"/>
+                        <Border x:Name="Thumb" Width="14" Height="14" CornerRadius="7"
+                                Background="#FF6B7E91"
+                                HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Track" Property="Background" Value="#FF0F2E22"/>
+                            <Setter TargetName="Track" Property="BorderBrush" Value="#FF35D07F"/>
+                            <Setter TargetName="Thumb" Property="Background" Value="#FF35D07F"/>
+                            <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                            <Setter TargetName="Thumb" Property="Margin" Value="0,0,3,0"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Track" Property="BorderBrush" Value="{StaticResource SteelBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================
+         메인 POWER 로커 스위치 (실물 패널의 녹색 스위치)
+         ============================================================ -->
+    <Style x:Key="PowerRockerStyle" TargetType="ToggleButton">
+        <Setter Property="Width" Value="58"/>
+        <Setter Property="Height" Value="76"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid>
+                        <Border CornerRadius="6" Background="#FF0A0E13"
+                                BorderBrush="#FF2A3849" BorderThickness="1"/>
+                        <Border x:Name="Lens" Margin="7" CornerRadius="3"
+                                Background="#FF12301F" BorderBrush="#FF1E3B2C" BorderThickness="1">
+                            <TextBlock x:Name="Label" Text="OFF"
+                                       FontFamily="Segoe UI" FontSize="13" FontWeight="Bold"
+                                       Foreground="#FF44586B"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Lens" Property="Background" Value="#FF1FBF63"/>
+                            <Setter TargetName="Lens" Property="BorderBrush" Value="#FF8DF7BB"/>
+                            <Setter TargetName="Label" Property="Text" Value="ON"/>
+                            <Setter TargetName="Label" Property="Foreground" Value="#FF04240F"/>
+                            <Setter TargetName="Lens" Property="Effect">
+                                <Setter.Value>
+                                    <DropShadowEffect Color="#FF35D07F" BlurRadius="26" ShadowDepth="0" Opacity="0.85"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Lens" Property="Opacity" Value="0.88"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================
+         입력 필드
+         ============================================================ -->
+    <Style x:Key="ModernTextBoxStyle" TargetType="TextBox">
+        <Setter Property="Background" Value="#FF0D141C"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource BezelBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="FontFamily" Value="{StaticResource DataFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Padding" Value="8,0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="CaretBrush" Value="{StaticResource SteelBrush}"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource SteelBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Root" CornerRadius="3"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Root" Property="BorderBrush" Value="{StaticResource SteelBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================
+         편차 게이지
+         ============================================================ -->
+    <Style x:Key="DeviationGaugeStyle" TargetType="ProgressBar">
+        <Setter Property="Height" Value="4"/>
+        <Setter Property="Minimum" Value="0"/>
+        <Setter Property="Maximum" Value="100"/>
+        <Setter Property="Background" Value="#FF0D141C"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="2" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Rectangle x:Name="PART_Track" Fill="Transparent"/>
+                            <Rectangle x:Name="PART_Indicator" RadiusX="2" RadiusY="2"
+                                       HorizontalAlignment="Left"
+                                       Fill="{TemplateBinding Foreground}"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================
+         스크롤바
+         ============================================================ -->
+    <Style x:Key="ScrollThumbStyle" TargetType="Thumb">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Thumb">
+                    <Border Background="#FF2B3B4C" CornerRadius="3" Margin="2,0"/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="8"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid Background="{TemplateBinding Background}">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb Style="{StaticResource ScrollThumbStyle}"/>
+                            </Track.Thumb>
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+                            </Track.IncreaseRepeatButton>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

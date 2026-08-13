@@ -1,0 +1,19 @@
+<Application x:Class="SmpsVoltageMonitorV1.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:SmpsVoltageMonitorV1.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:StatusToBrushConverter x:Key="StatusToBrush"/>
+            <conv:AlarmLevelToBrushConverter x:Key="AlarmLevelToBrush"/>
+            <conv:InverseBooleanConverter x:Key="InverseBoolean"/>
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+            <conv:NullToVisibilityConverter x:Key="NullToVisibility"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
